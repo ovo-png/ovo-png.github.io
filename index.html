@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>自信 - 附件列表</title>
+    <title>ℤ𝕏工作室 X 𝑆𝑝𝑧工作室</title>
+    <link rel="icon" href="cover.png">
     <style>
         * {
             margin: 0;
@@ -15,6 +16,7 @@
             color: #000;
             background: #fff;
             line-height: 1.6;
+            overscroll-behavior-x: none;
         }
         /* 顶部横栏 */
         .top-bar {
@@ -30,16 +32,17 @@
             background: #fff;
             z-index: 99;
         }
-        .top-bar-logo {
-            height: 42px;
-            border-radius: 6px;
-        }
         .top-bar-title {
-            font-size: 20px;
+            font-size: 21px;
             margin-left: 12px;
             font-weight: normal;
         }
-        /* 侧边栏 */
+        .top-bar-title span.split-x {
+            color: #0066cc;
+            font-weight: bold;
+            margin: 0 8px;
+        }
+        /* 侧边栏 加上过渡动画 */
         .sidebar {
             width: 220px;
             position: fixed;
@@ -51,12 +54,14 @@
             overflow-y: auto;
             background: #fff;
             z-index: 100;
+            transition: transform 0.25s ease;
         }
+        /* logo：直角、自适应宽度 */
         .sidebar-logo {
             width: 100%;
-            height: 52px;
+            height: auto;
             object-fit: cover;
-            border-radius: 6px;
+            border-radius: 0;
             margin-bottom: 24px;
         }
         .sidebar h3 {
@@ -143,6 +148,7 @@
             margin-top:10px;
             display:flex;
             gap:8px;
+            flex-wrap: wrap;
         }
         .search-cat {
             padding:4px 8px;
@@ -172,11 +178,15 @@
             padding: 8px 10px;
         }
         .download-link {
-            color: #0066cc;
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(90deg, #CFFFBD, #B9DFFF);
+            color: #222;
             text-decoration: none;
+            border-radius: 0px;
         }
         .download-link:hover {
-            text-decoration: underline;
+            opacity: 0.85;
         }
         .empty-tip {
             padding: 20px;
@@ -199,40 +209,57 @@
         .view-page.active {
             display: block;
         }
-        /* 移动端 */
-        .menu-btn {
-            display: none;
+        /* 滑动提示 */
+        .slide-tip {
             position: fixed;
-            top: 12px;
-            left: 12px;
-            z-index: 200;
-            padding: 6px 10px;
-            border: 1px solid #999;
-            background: #fff;
-            cursor: pointer;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #222;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 14px;
+            z-index: 300;
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
         }
+        .slide-tip.show {
+            opacity: 1;
+        }
+        /* 遮罩 淡入动画 */
         .mask {
-            display: none;
             position: fixed;
             inset: 0;
             background: rgba(0,0,0,0.4);
             z-index: 90;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
         }
+        .mask.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* 移动端 */
         @media (max-width:768px) {
-            .menu-btn {
-                display: block;
-            }
-            .sidebar {
-                transform: translateX(-100%);
-            }
-            .sidebar.open {
-                transform: translateX(0);
-            }
-            .mask.open {
+            .slide-tip {
                 display: block;
             }
             .top-bar {
                 left:0;
+                height:46px;
+            }
+            .top-bar-title {
+                font-size:17px;
+            }
+            .sidebar {
+                width:190px;
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
             }
             .main-wrap {
                 margin-left: 0;
@@ -241,6 +268,7 @@
             #searchInput {
                 width: 100%;
                 margin-bottom: 6px;
+                padding: 8px;
             }
             table, thead, tbody, th, td, tr {
                 display: block;
@@ -273,13 +301,12 @@
     </style>
 </head>
 <body>
-    <button class="menu-btn" id="menuBtn">☰</button>
     <div class="mask" id="mask"></div>
+    <div class="slide-tip" id="slideTip">在屏幕左边缘向右滑动，打开侧边菜单</div>
 
     <!-- 顶部横栏 -->
     <div class="top-bar">
-        <img class="top-bar-logo" src="cover.png" alt="logo">
-        <span class="top-bar-title">自信 - 附件下载站</span>
+        <span class="top-bar-title">ℤ𝕏工作室 <span class="split-x">X</span> 𝑆𝑝𝑧工作室</span>
     </div>
 
     <!-- 侧边栏 -->
@@ -364,7 +391,10 @@
                 镜像·其他
             </li>
         </ul>
-        <div class="sidebar-copyright">© 2025 自信</div>
+        <div class="sidebar-copyright">
+            ℤ𝕏工作室 X 𝑆𝑝𝑧工作室<br>
+            2026 Copyright © ovo-png.github.io
+        </div>
     </div>
 
     <!-- 主内容 -->
@@ -372,7 +402,7 @@
         <!-- 首页视图 -->
         <div class="view-page active" id="homeView">
             <div class="marquee-wrap">
-                <div class="marquee-text">欢迎ヾ(๑╹ヮ╹๑)ﾉ | 自信附件下载站 | 所有文件均为网盘链接 | 搜索在侧边栏 | 后续持续更新更多工具软件 | 这里最佳，感谢“github”，有了他，我才能搭建这个网站>ᴗoಣ</div>
+                <div class="marquee-text">Hello，world | 网站全新升级 ℤ𝕏工作室 X 𝑆𝑝𝑧工作室 联手打造 | 网站暂时只更新主页，慢慢也会更新的 | 网站均为网盘下载 | 蓝奏云，123云盘，迅雷 | 请检查是否安装客户端，或者手机端应用之后再下载!</div>
             </div>
             <div class="empty-tip" id="homeEmptyTip">没有此搜索结果 -查看是否是关键词搜索错误</div>
             <table id="homeFileTable">
@@ -393,7 +423,7 @@
                         <td data-label="文件大小">19.22MB</td>
                         <td data-label="上传时间">2026-8-14-8:57</td>
                         <td data-label="密码">bi6t</td>
-                        <td data-label="操作"><a href="http://b-bu.cn/b01bjmjkyd" class="download-link">跳转</a></td>
+                        <td data-label="操作"><a href="http://b-bu.cn/b01bjmjkyd" class="download-link">下载</a></td>
                     </tr>
                     <tr data-filetype="apk">
                         <td data-label="文件名">Winlator-11.1</td>
@@ -494,7 +524,8 @@
                 </tbody>
             </table>
             <div class="copyright">
-                © 2025 自信
+                ℤ𝕏工作室 X 𝑆𝑝𝑧工作室<br>
+                2026 Copyright © ovo-png.github.io
             </div>
         </div>
 
@@ -511,7 +542,7 @@
                     <button class="search-cat" data-type="other">其他</button>
                 </div>
             </div>
-            <div class="empty-tip" id="searchEmptyTip">没有此搜索结果 -查看是否是关键词搜索错误</div>
+            <div class="empty-tip" id="searchEmptyTip">没有此搜索结果-错误代码x0000450.44</div>
             <table id="searchFileTable">
                 <thead>
                     <tr>
@@ -540,13 +571,24 @@ const catItems = document.querySelectorAll('.cat-item');
 const navItems = document.querySelectorAll('.nav-item');
 const viewPages = document.querySelectorAll('.view-page');
 const searchCatBtns = document.querySelectorAll('.search-cat');
-const menuBtn = document.getElementById('menuBtn');
 const sidebar = document.getElementById('sidebar');
 const mask = document.getElementById('mask');
+const slideTip = document.getElementById('slideTip');
 
 let currentCat = 'all';
 let searchCat = 'all';
 let fileData = [];
+let tipShowed = false;
+let tipTimer = null;
+
+// 滑动提示
+if(window.innerWidth <= 768){
+    slideTip.classList.add('show');
+    tipTimer = setTimeout(()=>{
+        slideTip.classList.remove('show');
+        tipShowed = true;
+    },3500);
+}
 
 // 读取原始数据
 homeTrList.forEach(tr=>{
@@ -566,6 +608,12 @@ navItems.forEach(item=>{
         this.classList.add('active');
         viewPages.forEach(p=>p.classList.remove('active'));
         document.getElementById(v+'View').classList.add('active');
+        // 切回主页重置状态
+        if(v === 'home'){
+            homeEmptyTip.style.display = 'none';
+            homeTable.style.display = 'table';
+            filterHome();
+        }
     }
 })
 
@@ -592,6 +640,12 @@ function filterHome(){
 }
 catItems.forEach(item => {
     item.onclick = function () {
+        // 点分类自动切回首页
+        navItems.forEach(i=>i.classList.remove('active'));
+        document.querySelector('[data-view="home"]').classList.add('active');
+        viewPages.forEach(p=>p.classList.remove('active'));
+        document.getElementById('homeView').classList.add('active');
+
         catItems.forEach(i => i.classList.remove('active'));
         this.classList.add('active');
         currentCat = this.dataset.type;
@@ -636,15 +690,45 @@ searchCatBtns.forEach(btn=>{
     }
 })
 
-// 移动端侧边栏
-menuBtn.onclick = () => {
-    sidebar.classList.add('open');
-    mask.classList.add('open');
-}
+// 移动端边缘右滑打开侧边栏
+let touchStartX = 0;
+let touchStartY = 0;
+const edgeWidth = 40;
+const moveThreshold = 50;
+let isDragging = false;
+
+document.addEventListener('touchstart', (e)=>{
+    if(window.innerWidth > 768) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    isDragging = false;
+})
+document.addEventListener('touchmove', (e)=>{
+    if(window.innerWidth >768) return;
+    const dx = e.touches[0].clientX - touchStartX;
+    const dy = e.touches[0].clientY - touchStartY;
+    // 左边缘起手向右滑
+    if(touchStartX <= edgeWidth && Math.abs(dx) > Math.abs(dy) && dx > moveThreshold){
+        e.preventDefault();
+        isDragging = true;
+        sidebar.classList.add('open');
+        mask.classList.add('open');
+        if(!tipShowed){
+            slideTip.classList.remove('show');
+            clearTimeout(tipTimer);
+        }
+    }
+})
+document.addEventListener('touchend', ()=>{
+    isDragging = false;
+})
+
+// 遮罩关闭
 mask.onclick = () => {
     sidebar.classList.remove('open');
     mask.classList.remove('open');
 }
+
 filterHome();
 </script>
 </body>
