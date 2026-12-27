@@ -158,7 +158,9 @@ footer p{
     background:#ddd;
     margin:10px auto;
 }
-.pop-box button{
+.pop-box button,
+.pop-box .pop-link-btn{
+    display:inline-block;
     margin-top:8px;
     padding:9px 32px;
     background:var(--dark);
@@ -167,6 +169,12 @@ footer p{
     border-radius:10px;
     font-size:14px;
     cursor:pointer;
+    text-decoration:none;
+    transition:background 0.2s;
+}
+.pop-box .pop-link-btn:hover{
+    background:#1a2530;
+    color:#fff;
 }
 .stop-icon{
     width:58px;
@@ -195,11 +203,16 @@ footer p{
     color:var(--dark);
     font-weight:bold;
 }
+.stop-tip{
+    font-size:13px;
+    color:#999;
+    margin-top:14px;
+}
 </style>
 </head>
 <body>
 
-<div class="pop" id="stopNotice">
+<div class="pop" id="stopNotice" style="display:flex;">
     <div class="pop-box">
         <div class="stop-icon">
             <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -213,7 +226,8 @@ footer p{
         <p>本站项目已停止更新与维护，感谢大家一直以来的支持与陪伴。</p>
         <div class="line"></div>
         <p>项目重启日期：<span class="stop-date">2027 年</span></p>
-        <button id="stopBtn">我知道了</button>
+        <p class="stop-tip">点击下方按钮返回主页</p>
+        <a class="pop-link-btn" href="https://ovo-png.github.io">返回主页 →</a>
     </div>
 </div>
 
@@ -273,22 +287,11 @@ footer p{
 <script>
 const welcome = document.getElementById('welcome');
 const closeBtn = document.getElementById('closeBtn');
-const stopNotice = document.getElementById('stopNotice');
-const stopBtn = document.getElementById('stopBtn');
 const searchInput = document.getElementById('searchInput');
 const searchBtn = document.getElementById('searchBtn');
 const articles = document.querySelectorAll('.article');
 
-// 停止公告每次打开页面优先显示
-stopNotice.style.display = 'flex';
-
-stopBtn.onclick = function(){
-    stopNotice.style.display = 'none';
-    // 关闭公告后，若首次访问再弹出欢迎弹窗
-    if(localStorage.getItem('visitedBlog') !== '1'){
-        welcome.style.display = 'flex';
-    }
-}
+// 停止公告为强制弹窗（HTML 中默认显示），不可关闭，仅可通过「返回主页」跳转
 
 closeBtn.onclick = function(){
     welcome.style.display = 'none';
